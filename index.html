@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Chain Reaction Game</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <p class="header-game-title">Chain Reaction Game</p>
+        <button class="header-game-pause-button">&#9208;</button>
+    </div>
+    <div class="game-interface">
+        <div class="player Player-1">
+            <h2 class="stat-label" style="color: #00d2ff;">PLAYER 1</h2>
+
+            <div class="main-stat">
+                <span class="stat-label">TOTAL SCORE</span>
+                <div id="p1-score" class="stat-value">0000</div>
+            </div>
+
+            <div class="sub-stats-row">
+                <div>
+                    <span class="stat-label">CELLS</span>
+                    <div id="p1-cells" style="color:white;">0/72</div>
+                </div>
+                <div>
+                    <span class="stat-label">ATOMS</span>
+                    <div id="p1-atoms" style="color:white;">0</div>
+                </div>
+            </div>
+            <div class="timer" id="p1-timer">10:00</div>
+        </div>
+<!--Middle Part-->
+        <div class="middle-part">
+            <div id="pause-overlay" class="pause-message-overlay" style="display: none;">
+                <p>GAME PAUSED</p>
+                <small>Click Play to Resume</small>
+            </div>
+            <div class="slider">
+                <div class="indicator" id="indicator"></div>
+                <button class="mode active" onclick="moveIndicator(this, 'rgb(0,210,255)')">Normal</button>
+                <button class="mode" onclick="moveIndicator(this, 'rgb(255,0,122)')">Hacker</button>
+                <button class="mode" onclick="moveIndicator(this, 'rgb(0,255,140)')">Hacker++</button>
+            </div>
+            <div class="game-board"></div>
+        </div>
+
+        <div class="player Player-2">
+            <h2 class="stat-label" style="color: #ff007a;">PLAYER 2</h2>
+
+            <div class="main-stat">
+                <span class="stat-label">TOTAL SCORE</span>
+                <div id="p2-score" class="stat-value">0000</div>
+            </div>
+
+            <div class="sub-stats-row">
+                <div>
+                    <span class="stat-label">CELLS</span>
+                    <div id="p2-cells" style="color:white;">0/72</div>
+                </div>
+                <div>
+                    <span class="stat-label" style="color:white;">ATOMS</span>
+                    <div id="p2-atoms" style="color:white;" class="sub-stats-text">0</div>
+                </div>
+            </div>
+            <div class="timer" id="p2-timer">10:00</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

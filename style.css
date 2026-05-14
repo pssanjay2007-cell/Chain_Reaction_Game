@@ -1,0 +1,340 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    font-family: 'Global User Interface', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #080a0f;
+    background-image: radial-gradient(at 0% 0%, rgba(22, 27, 34, 1) 0%, transparent 50%), radial-gradient(at 100% 100%, rgba(26, 20, 37, 1) 0%, transparent 50%);
+    overflow-x: hidden;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    margin: 20px auto;
+    padding: 15px 25px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    flex-shrink: 0;
+}
+
+.header-game-title {
+    flex-grow: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.header-game-pause-button {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    padding: 0;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 0;
+    color: white;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+    .header-game-pause-button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+    }
+
+.game-interface {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-grow: 1;
+    padding: 20px;
+    gap: 20px;
+}
+
+.middle-part {
+    position:relative;
+    width: 35%;
+    max-width: 450px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-board {
+    aspect-ratio: 6/12;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 4px;
+    background: transparent;
+}
+
+.cell {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-wrap: wrap;
+    padding: 2px;
+}
+
+    .cell:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+.slider {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mode {
+    flex: 1;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 12px;
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+    .mode.active {
+        color: rgb(255, 255, 255);
+        background: transparent !important;
+    }
+
+.indicator {
+    position: absolute;
+    bottom: 5px;
+    height: 3px;
+    border-radius: 10px;
+    z-index: 1;
+    transition: left 0.4s cubic-bezier(0.23, 1, 0.32, 1), width 0.4s cubic-bezier(0.23, 1, 0.32, 1), background 0.5s ease;
+}
+
+.player {
+    width: 20%;
+    min-height: 250px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.4s ease;
+    opacity: 0.6;
+    text-align: center;
+    gap: 15px;
+}
+
+.Player-1 {
+    border-left: 5px solid transparent;
+}
+
+.Player-2 {
+    border-right: 5px solid transparent;
+}
+
+.player.turn-active.Player-1 {
+    opacity: 1;
+    border-left: 5px solid #00d2ff;
+    box-shadow: -10px 0 20px rgba(0, 210, 255, 0.15);
+    transform: scale(1.02);
+}
+
+.player.turn-active.Player-2 {
+    opacity: 1;
+    border-right: 5px solid #ff007a;
+    box-shadow: 10px 0 20px rgba(255, 0, 122, 0.15);
+    transform: scale(1.02);
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.sub-stats-row {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.atom {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 2px;
+    transition: all 0.3s ease;
+}
+
+.p1-atom {
+    background-color: #00d2ff;
+    box-shadow: 0 0 8px #00d2ff;
+}
+
+.p2-atom {
+    background-color: #ff007a;
+    box-shadow: 0 0 8px #ff007a;
+}
+
+.timer {
+    font-family: 'Courier New';
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff !important; /* Force white color */
+    opacity: 0.5;
+    margin: 10px 0px;
+}
+
+.timer.active {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+
+.pause-message-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 100;
+    border-radius: 25px;
+    color: #00d2ff;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    text-shadow: 0 0 15px #00d2ff;
+    pointer-events: none;
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+   
+}
+
+
+
+
+.paused-blur {
+    filter: blur(10px) grayscale(50%);
+    transition: filter 0.3s ease;
+    pointer-events: none; /* This kills all clicks on the board while blurred */
+    user-select: none; /* Prevents selecting text/atoms while paused */
+}
+
+/*For mobile Platforms......*/
+@media (max-width: 768px) {
+    .header {
+        width: 95%;
+        margin: 10px auto;
+        padding: 10px 15px;
+    }
+
+    .header-game-title {
+        font-size: 1.1rem;
+    }
+
+    .game-interface {
+        flex-direction: column;
+        min-height: auto;
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .middle-part {
+        width: 95%;
+        max-width: 100%;
+        order: 2;
+    }
+
+    .player {
+        width: 95%;
+        height: auto;
+        min-height: 80px;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 20px;
+        order: 1;
+    }
+
+    .Player-2 {
+        order: 3;
+    }
+
+    .player.turn-active.Player-1,
+    .player.turn-active.Player-2 {
+        border-left: none;
+        border-right: none;
+        border-top: 3px solid;
+        transform: scale(1.01);
+    }
+
+    .player.turn-active.Player-1 {
+        border-top-color: #00d2ff;
+    }
+
+    .player.turn-active.Player-2 {
+        border-top-color: #ff007a;
+    }
+}
