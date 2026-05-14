@@ -238,7 +238,7 @@ body {
     font-family: 'Courier New';
     font-size: 1.5rem;
     font-weight: bold;
-    color: #ffffff !important; /* Force white color */
+    color: #ffffff !important;
     opacity: 0.5;
     margin: 10px 0px;
 }
@@ -279,12 +279,12 @@ body {
 .paused-blur {
     filter: blur(10px) grayscale(50%);
     transition: filter 0.3s ease;
-    pointer-events: none; /* This kills all clicks on the board while blurred */
-    user-select: none; /* Prevents selecting text/atoms while paused */
+    pointer-events: none; 
+    user-select: none; 
 }
 
 /*For mobile Platforms......*/
-@media (max-width: 768px) {
+@media (max-width: 1250px) {
     .header {
         width: 95%;
         margin: 10px auto;
